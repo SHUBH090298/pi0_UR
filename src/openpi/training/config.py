@@ -223,7 +223,46 @@ class SimpleDataConfig(DataConfigFactory):
             data_transforms=self.data_transforms(model_config),
             model_transforms=self.model_transforms(model_config),
         )
+#lerobotURDataConfig is an example of a custom DataConfigFactory for a UR10E dual-arm dataset. It shows how to modify the repacking and data transforms to match the dataset format. You can use this as a template for creating your own custom DataConfigFactory for your dataset. Just make sure to adjust the repacking and data transforms to match the keys and format of your dataset.
 
+@dataclasses.dataclass(frozen=True)  
+class LeRobotURDataConfig(DataConfigFactory):  
+    """Custom config for UR10E twofinger dataset."""  
+      
+    @override  
+    def create(self, assets_dirs: pathlib.Path, model_config: _model.BaseModelConfig) -> DataConfig:  
+        # Map your dataset keys to model's expected format  
+        repack_transform = _transforms.Group(  
+            inputs=[  
+                _transforms.RepackTransform(  
+                    {  
+                        "observation/exterior_image_1": "observation.images.context_camera",  
+                        "observation/exterior_image_2": "observation.images.target_camera",   
+                        "observation/left_wrist_image": "observation.images.left_wrist_camera",  
+                        "observation/right_wrist_image": "observation.images.right_wrist_camera",  
+                        "observation/state": "observation.state",  
+                        "actions": "action",  
+                        "prompt": "annotation.language.language_instruction",  
+                    }  
+                )  
+            ]  
+        )  
+          
+        # Since your dataset already has delta actions (based on stats), no extra transform needed  
+        data_transforms = _transforms.Group(  
+            inputs=[],  
+            outputs=[],  
+        )  
+          
+        model_transforms = ModelTransformFactory()(model_config)  
+          
+        return dataclasses.replace(  
+            self.create_base_config(assets_dirs, model_config),  
+            repack_transforms=repack_transform,  
+            data_transforms=data_transforms,  
+            model_transforms=model_transforms,  
+            action_sequence_keys=("action",),  
+        )
 
 @dataclasses.dataclass(frozen=True)
 class LeRobotAlohaDataConfig(DataConfigFactory):
@@ -570,6 +609,25 @@ _CONFIGS = [
     #
     # Inference Aloha configs.
     #
+
+    TrainConfig(  
+    name="ur10e_twofinger_pi05",  
+    model=pi0_config.Pi0Config(  
+        action_dim=14,  
+        action_horizon=16,  
+        pi05=True,  # Enable π0.5  
+    ),  
+    data=LeRobotURDataConfig(  
+        repo_id="/home/shubh/20260311_alfredo_folding_box1",  
+        base_config=DataConfig(  
+            prompt_from_task=True,  
+        ),  
+    ),  
+    weight_loader=weight_loaders.CheckpointWeightLoader("gs://openpi-assets/checkpoints/pi05_base/params"),  # Use π0.5 checkpoint  
+    batch_size=32,  
+    num_train_steps=30_000,  
+    pytorch_training_precision="bfloat16",  
+),
     TrainConfig(
         name="pi0_aloha",
         model=pi0_config.Pi0Config(),
