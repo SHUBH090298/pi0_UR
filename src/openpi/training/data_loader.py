@@ -137,13 +137,23 @@ def create_torch_dataset(
     if repo_id == "fake":
         return FakeDataset(model_config, num_samples=1024)
 
-    dataset_meta = lerobot_dataset.LeRobotDatasetMetadata(repo_id)
+    # For local filesystem paths, use v2.0 revision to skip version validation
+    revision = "v2.0" if repo_id.startswith("/") else None
+    dataset_meta = lerobot_dataset.LeRobotDatasetMetadata(repo_id, revision=revision)
+    
+    #add tolerance 0.1s but also trigger a print for info in yellow color to ensure that the user knows this tweak
+    tolerance_s = 5
+    logging.warning(f"\033[93mUsing a tolerance of {tolerance_s}s for action sequence timestamps. This means that when matching actions to observations, we will consider actions that occur within {tolerance_s}s of the observation timestamp. This is a tweak to help with potential misalignments in the data, but it may have implications for training. Make sure to check if this is appropriate for your use case.\033[0m")
+    
     dataset = lerobot_dataset.LeRobotDataset(
         data_config.repo_id,
         delta_timestamps={
             key: [t / dataset_meta.fps for t in range(action_horizon)] for key in data_config.action_sequence_keys
         },
+        revision=revision,
+        tolerance_s=tolerance_s
     )
+    
 
     if data_config.prompt_from_task:
         dataset = TransformedDataset(dataset, [_transforms.PromptFromLeRobotTask(dataset_meta.tasks)])

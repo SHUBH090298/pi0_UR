@@ -556,6 +556,15 @@ class TrainConfig:
             raise ValueError("Cannot resume and overwrite at the same time.")
 
 
+# Import custom UR5 dual-arm config (after all classes are defined to avoid circular import)
+import sys
+import pathlib as _pathlib
+_scripts_dir = _pathlib.Path(__file__).parent.parent.parent.parent / "scripts"
+if str(_scripts_dir) not in sys.path:
+    sys.path.insert(0, str(_scripts_dir))
+from ur5_dual_config import UR5_DUAL_SERVE_CONFIG
+
+
 # Use `get_config` if you need to get a config by name in your code.
 _CONFIGS = [
     #
@@ -968,6 +977,8 @@ _CONFIGS = [
     # RoboArena & PolaRiS configs.
     *roboarena_config.get_roboarena_configs(),
     *polaris_config.get_polaris_configs(),
+    # Custom UR5 dual-arm config.
+    UR5_DUAL_SERVE_CONFIG,
 ]
 
 if len({config.name for config in _CONFIGS}) != len(_CONFIGS):

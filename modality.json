@@ -1,0 +1,55 @@
+{
+  "state": {
+    "left_joint_positions":{
+     "start": 0,
+     "end": 6
+     },
+     "left_gripper_position": {
+      "start": 6,
+      "end": 7
+    },
+    "right_joint_positions":{
+     "start": 7,
+     "end": 13
+     },
+     "right_gripper_position": {
+      "start": 13,
+      "end": 14
+    }
+  },
+  "action": {
+    "left_joint_positions":{
+     "start": 0,
+     "end": 6
+     },
+     "left_gripper_action": {
+      "start": 6,
+      "end": 7
+    },
+    "right_joint_positions":{
+     "start": 7,
+     "end": 13
+     },
+     "right_gripper_action": {
+      "start": 13,
+      "end": 14
+    }
+  },
+  "video": {
+    "exterior_image_1": {
+      "original_key": "observation.images.context_camera"
+    },
+    "exterior_image_2": {
+      "original_key": "observation.images.target_camera"
+    },
+    "left_wrist_image": {
+      "original_key": "observation.images.left_wrist_camera"
+    },
+    "right_wrist_image": {
+      "original_key": "observation.images.right_wrist_camera"
+    }
+  },
+  "annotation": {
+    "language.language_instruction": {}
+  }
+}

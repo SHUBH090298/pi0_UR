@@ -1,0 +1,187 @@
+//current file python
+{
+    "version": "0.2.0",
+    "configurations": [
+        {
+            "name": "Python: Current File",
+            "type": "debugpy",
+            "request": "launch",
+            "program": "${file}",
+            "console": "integratedTerminal",
+            "justMyCode": false,
+            "python": "${workspaceFolder}/.venv/bin/python"
+        },
+        {
+            "name": "OpenPI: Train v4_dual_arm_ur (Single Dataset)",
+            "type": "debugpy",
+            "request": "launch",
+            "python": "${workspaceFolder}/.venv/bin/python",
+            "program": "${workspaceFolder}/scripts/train_custom.py",
+            "args": [
+                "--dataset_paths", "/media/BRAIN_RAID/v4_dual_arm_Tdemo/datasets_open_pi/20260128_karton_falten_2_and_20260204_misch_karton_falten_merged",
+                "--output_dir", "/media/BRAIN_RAID/v4_dual_arm_Tdemo/openpi_training/20260128_karton_falten_2_and_20260204_misch_karton_falten_merged",
+                "--batch_size", "72",
+                "--learning_rate", "1e-4",
+                "--num_train_steps", "30000",
+                "--action_horizon", "10",
+                "--base_model_dir", "/home/eeschner/models/pi05_base",
+                "--assets_dir", "/media/BRAIN_RAID/v4_dual_arm_Tdemo/datasets_open_pi",
+                "--asset_id", "20260128_karton_falten_2_and_20260204_misch_karton_falten_merged",
+                "--save_interval", "2000",
+                "--exp_name", "ur5_box_folding"
+            ],
+            "env": {
+                "PYTHONPATH": "${workspaceFolder}:${env:PYTHONPATH}",
+                "CUDA_VISIBLE_DEVICES": "0,1"
+            },
+            "console": "integratedTerminal",
+            "justMyCode": false
+        },
+        {
+            "name": "OpenPI: Train v4_dual_arm_ur JAX+FSDP (Single Dataset)",
+            "type": "debugpy",
+            "request": "launch",
+            "python": "${workspaceFolder}/.venv/bin/python",
+            "program": "${workspaceFolder}/scripts/train_custom.py",
+            "args": [
+                "--dataset_paths", "/media/BRAIN_RAID/v4_dual_arm_Tdemo/datasets_open_pi/20260128_karton_falten_2",
+                "--output_dir", "/media/BRAIN_RAID/v4_dual_arm_Tdemo/openpi_training/ur5_dual_test_jax",
+                "--batch_size", "32",
+                "--learning_rate", "1e-4",
+                "--num_train_steps", "30000",
+                "--action_horizon", "10",
+                "--base_model_dir", "/home/eeschner/models/pi05_base",
+                "--assets_dir", "/media/BRAIN_RAID/v4_dual_arm_Tdemo/datasets_open_pi",
+                "--asset_id", "20260128_karton_falten_2",
+                "--save_interval", "20",
+                "--exp_name", "ur5_box_folding_jax",
+                "--use_jax",
+                "--resume"
+            ],
+            "env": {
+                "PYTHONPATH": "${workspaceFolder}:${env:PYTHONPATH}",
+                "CUDA_VISIBLE_DEVICES": "0",
+                "XLA_PYTHON_CLIENT_MEM_FRACTION": "0.9"
+            },
+            "console": "integratedTerminal",
+            "justMyCode": false
+        },
+        {
+            "name": "OpenPI: Train v4_dual_arm_ur (Multi-Dataset)",
+            "type": "debugpy",
+            "request": "launch",
+            "python": "${workspaceFolder}/.venv/bin/python",
+            "program": "${workspaceFolder}/scripts/train_custom.py",
+            "args": [
+                "--dataset_paths",
+                "/media/BRAIN_RAID/v4_dual_arm_Tdemo/dataset_test/20260128_karton_falten_2",
+                "/media/BRAIN_RAID/v4_dual_arm_Tdemo/dataset_test/20260129_another_task",
+                "/media/BRAIN_RAID/v4_dual_arm_Tdemo/dataset_test/20260130_third_task",
+                "--output_dir", "/media/BRAIN_RAID/v4_dual_arm_Tdemo/openpi_training/ur5_multi_task",
+                "--batch_size", "32",
+                "--learning_rate", "1e-4",
+                "--num_train_steps", "50000",
+                "--action_horizon", "10",
+                "--base_model_dir", "/home/eeschner/models/pi05_base",
+                "--assets_dir", "/media/BRAIN_RAID/v4_dual_arm_Tdemo/dataset_test",
+                "--asset_id", "20260128_karton_falten_2",
+                "--save_interval", "2000",
+                "--prompt", "perform dual arm manipulation tasks",
+                "--exp_name", "ur5_multi_task"
+            ],
+            "env": {
+                "PYTHONPATH": "${workspaceFolder}:${env:PYTHONPATH}",
+                "CUDA_VISIBLE_DEVICES": "0,1"
+            },
+            "console": "integratedTerminal",
+            "justMyCode": false
+        },
+        {
+            "name": "OpenPI: Serve v4_dual_arm_ur Policy",
+            "type": "debugpy",
+            "request": "launch",
+            "python": "${workspaceFolder}/.venv/bin/python",
+            "program": "${workspaceFolder}/scripts/serve_policy.py",
+            "args": [
+                "--port", "8080",
+                "policy:checkpoint",
+                "--policy.config", "pi05_v4_dual_arm_ur",
+                //"--policy.dir", "/media/BRAIN_RAID/v4_dual_arm_Tdemo/openpi_training/ur5_dual_test/pi05_v4_dual_arm_ur/ur5_box_folding/28000/"
+                "--policy.dir", "/media/BRAIN_RAID/v4_dual_arm_Tdemo/openpi_training/260309_20260128_karton_falten_2_and_20260204_misch_karton_falten_merged/pi05_v4_dual_arm_ur/20260128_karton_falten_2_and_20260204_misch_karton_falten_merged/16000"
+            ],
+            "env": {
+                "PYTHONPATH": "${workspaceFolder}:${env:PYTHONPATH}",
+                "CUDA_VISIBLE_DEVICES": "0"
+            },
+            "console": "integratedTerminal",
+            "justMyCode": false
+        },
+        {
+            "name": "OpenPI: Train v4_dual_arm_ur (Standard Config)",
+            "type": "debugpy",
+            "request": "launch",
+            "python": "${workspaceFolder}/.venv/bin/python",
+            "program": "${workspaceFolder}/scripts/train.py",
+            "args": [
+                "--config", "pi05_ur5_dual",
+                "--output_dir", "/media/BRAIN_RAID/v4_dual_arm_Tdemo/openpi_training/ur5_dual_test"
+            ],
+            "env": {
+                "PYTHONPATH": "${workspaceFolder}:${env:PYTHONPATH}",
+                "CUDA_VISIBLE_DEVICES": "0,1",
+                "WANDB_MODE": "disabled"
+            },
+            "console": "integratedTerminal",
+            "justMyCode": false
+        },
+        {
+            "name": "OpenPI: TensorBoard (v4_dual_arm_ur)",
+            "type": "debugpy",
+            "request": "launch",
+            "python": "${workspaceFolder}/.venv/bin/python",
+            "module": "tensorboard",
+            "args": [
+                "--logdir", "/media/BRAIN_RAID/v4_dual_arm_Tdemo/openpi_training",
+                "--port", "6006",
+                "--bind_all"
+            ],
+            "console": "integratedTerminal",
+            "justMyCode": false
+        },
+        {
+            "name": "OpenPI: Cache Checkpoint",
+            "type": "debugpy",
+            "request": "launch",
+            "python": "${workspaceFolder}/.venv/bin/python",
+            "program": "${workspaceFolder}/cache_checkpoint.py",
+            "args": [],
+            "env": {
+                "PYTHONPATH": "${workspaceFolder}:${env:PYTHONPATH}",
+                "HTTP_PROXY": "http://sfl-hza-prx-02.schaeffler.com:8080",
+                "HTTPS_PROXY": "http://sfl-hza-prx-02.schaeffler.com:8080"
+            },
+            "console": "integratedTerminal",
+            "justMyCode": false
+        },
+        {
+            "name": "OpenPI: Evaluate v4_dual_arm_ur Model",
+            "type": "debugpy",
+            "request": "launch",
+            "python": "${workspaceFolder}/.venv/bin/python",
+            "program": "${workspaceFolder}/scripts/evaluate.py",
+            "args": [
+                "--checkpoint_dir", "/media/BRAIN_RAID/v4_dual_arm_Tdemo/openpi_training/ur5_dual_test/checkpoint-10000",
+                "--config", "pi05_ur5_dual",
+                "--dataset_path", "/media/BRAIN_RAID/v4_dual_arm_Tdemo/dataset_test/20260128_karton_falten_2",
+                "--num_episodes", "10",
+                "--save_videos"
+            ],
+            "env": {
+                "PYTHONPATH": "${workspaceFolder}:${env:PYTHONPATH}",
+                "CUDA_VISIBLE_DEVICES": "0"
+            },
+            "console": "integratedTerminal",
+            "justMyCode": false
+        }
+    ]
+}

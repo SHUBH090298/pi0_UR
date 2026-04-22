@@ -1,4 +1,5 @@
 {
+    "terminal.integrated.scrollback": 10000,
     "[python]": {
         "editor.defaultFormatter": "charliermarsh.ruff",
         "editor.formatOnSave": true,
